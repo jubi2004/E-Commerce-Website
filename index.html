@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUXE — Premium Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,900;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce-bar">
+  <span>🚚 Free shipping on orders over $99</span>
+  <span class="ann-sep">|</span>
+  <span>↩️ Easy 10-day returns</span>
+  <span class="ann-sep">|</span>
+  <span>💳 Pay on delivery available</span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-brand" onclick="showPage('home')">LUXE</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" id="link-home" class="nav-active">Home</a></li>
+    <li><a href="#" onclick="showPage('shop')" id="link-shop">Shop</a></li>
+    <li><a href="#" onclick="showPage('wishlist')" id="link-wishlist">Wishlist</a></li>
+    <li><a href="#" onclick="showPage('about')" id="link-about">About</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="link-contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search..." oninput="searchProducts()"/>
+      <span>🔍</span>
+    </div>
+    <button class="icon-btn" onclick="showPage('wishlist')" title="Wishlist">
+      🤍<span class="icon-count" id="wishCount">0</span>
+    </button>
+    <button class="icon-btn" onclick="goAccount()" title="Account">👤</button>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-overlay" id="mobOverlay" onclick="closeMenu()"></div>
+
+<!-- ════════ PAGES ════════ -->
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-tag">New Collection 2025</span>
+        <h1>Crafted for<br>the <em>Bold</em></h1>
+        <p>Premium quality. Timeless style. Designed with intention.</p>
+        <div class="hero-btns">
+          <button class="btn-dark" onclick="showPage('shop')">Shop Now →</button>
+          <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+        </div>
+      </div>
+      <div class="hero-img-side">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Hero Watch"/>
+        <div class="hero-float f1">⭐ 4.9 Rated</div>
+        <div class="hero-float f2">🚚 Free Shipping</div>
+        <div class="hero-float f3">↩️ 10-Day Return</div>
+      </div>
+    </div>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <div class="trust-item"><span>🚚</span><div><b>Free Shipping</b><small>Orders over $99</small></div></div>
+      <div class="trust-item"><span>↩️</span><div><b>10-Day Returns</b><small>No questions asked</small></div></div>
+      <div class="trust-item"><span>💳</span><div><b>Pay on Delivery</b><small>Cash or card</small></div></div>
+      <div class="trust-item"><span>🔒</span><div><b>Secure Payment</b><small>SSL encrypted</small></div></div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section-head"><h2>Shop by Category</h2></div>
+    <div class="cat-row">
+      <div class="cat-box" onclick="filterCat('watches');showPage('shop')"><div class="cat-emoji">⌚</div><div>Watches</div></div>
+      <div class="cat-box" onclick="filterCat('bags');showPage('shop')"><div class="cat-emoji">👜</div><div>Bags</div></div>
+      <div class="cat-box" onclick="filterCat('shoes');showPage('shop')"><div class="cat-emoji">👟</div><div>Shoes</div></div>
+      <div class="cat-box" onclick="filterCat('accessories');showPage('shop')"><div class="cat-emoji">💍</div><div>Accessories</div></div>
+      <div class="cat-box" onclick="filterCat('clothing');showPage('shop')"><div class="cat-emoji">👕</div><div>Clothing</div></div>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="section-head"><h2>Featured Products</h2><a href="#" class="see-all" onclick="showPage('shop')">View All →</a></div>
+    <div class="product-grid" id="featuredGrid"></div>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+      <div class="promo-left">
+        <span class="promo-tag">Limited Time</span>
+        <h2>Summer Sale — Up to 40% Off</h2>
+        <p>Exclusive deals on our most loved items.</p>
+        <button class="btn-light" onclick="showPage('shop')">Shop the Sale →</button>
+      </div>
+      <div class="promo-deco">SALE</div>
+    </div>
+
+    <!-- New Arrivals -->
+    <div class="section-head"><h2>New Arrivals</h2><a href="#" class="see-all" onclick="showPage('shop')">View All →</a></div>
+    <div class="product-grid" id="newGrid"></div>
+
+    <!-- Why Shop -->
+    <div class="section-head" style="margin-top:3rem"><h2>Why Shop With Us</h2></div>
+    <div class="policy-grid">
+      <div class="policy-card"><div class="pol-icon">↩️</div><h4>10-Day Easy Returns</h4><p>Not satisfied? Return any item within 10 days for a full refund — zero hassle, no questions asked.</p></div>
+      <div class="policy-card"><div class="pol-icon">💳</div><h4>Pay on Delivery</h4><p>Not ready to pay online? Choose cash or card when your order arrives at your door.</p></div>
+      <div class="policy-card"><div class="pol-icon">🚚</div><h4>Free Shipping</h4><p>Enjoy free standard delivery on all orders above $99. Always free, always fast.</p></div>
+      <div class="policy-card"><div class="pol-icon">🏆</div><h4>100% Authentic</h4><p>Every product is genuine. We work directly with certified brands and suppliers.</p></div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="section-head" style="margin-top:3rem"><h2>What Customers Say</h2></div>
+    <div class="testi-row">
+      <div class="testi-card"><div class="t-stars">★★★★★</div><p>"Absolutely love the watch. Fast shipping and stunning quality!"</p><div class="t-name">— Sarah M.</div></div>
+      <div class="testi-card"><div class="t-stars">★★★★★</div><p>"Pay on delivery made it so easy. The bag is exactly as described!"</p><div class="t-name">— James K.</div></div>
+      <div class="testi-card"><div class="t-stars">★★★★☆</div><p>"Had to return my shoes — 10-day return policy was completely hassle-free."</p><div class="t-name">— Priya R.</div></div>
+      <div class="testi-card"><div class="t-stars">★★★★★</div><p>"Gorgeous packaging and fast delivery. My go-to store!"</p><div class="t-name">— Lena W.</div></div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter">
+      <h3>Join the LUXE Community</h3>
+      <p>Get early access to new arrivals and exclusive offers.</p>
+      <div class="news-form">
+        <input type="email" placeholder="Your email address"/>
+        <button class="btn-dark" onclick="showToast('Subscribed! Welcome to LUXE.')">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="page">
+    <div class="shop-wrap">
+
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <h3>Filters</h3>
+          <button onclick="clearAllFilters()">Clear</button>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Category</div>
+          <label class="fcheck"><input type="radio" name="fcat" value="all" checked onchange="filterCat('all')"> All Products</label>
+          <label class="fcheck"><input type="radio" name="fcat" value="clothing" onchange="filterCat('clothing')"> Clothing</label>
+          <label class="fcheck"><input type="radio" name="fcat" value="watches" onchange="filterCat('watches')"> Watches</label>
+          <label class="fcheck"><input type="radio" name="fcat" value="bags" onchange="filterCat('bags')"> Bags</label>
+          <label class="fcheck"><input type="radio" name="fcat" value="shoes" onchange="filterCat('shoes')"> Shoes</label>
+          <label class="fcheck"><input type="radio" name="fcat" value="accessories" onchange="filterCat('accessories')"> Accessories</label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Max Price: <strong id="priceLabel">$500</strong></div>
+          <input type="range" min="0" max="500" value="500" id="priceSlider" oninput="updatePrice(this.value)"/>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Options</div>
+          <label class="fcheck"><input type="checkbox" id="onSale" onchange="applyFilters()"> On Sale Only</label>
+          <label class="fcheck"><input type="checkbox" id="topRated" onchange="applyFilters()"> Top Rated (4.7+)</label>
+        </div>
+      </aside>
+
+      <div class="shop-main">
+        <div class="shop-bar">
+          <span id="shopCount">All products</span>
+          <div class="shop-bar-right">
+            <button class="filter-toggle" onclick="toggleSidebar()">⚙ Filters</button>
+            <select id="sortSelect" onchange="sortProducts(this.value)">
+              <option value="default">Sort: Default</option>
+              <option value="low">Price: Low → High</option>
+              <option value="high">Price: High → Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="shopGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WISHLIST -->
+  <section id="wishlist" class="page">
+    <div class="page-title"><h2>My Wishlist</h2><p id="wishSubtitle">0 saved items</p></div>
+    <div class="product-grid padded" id="wishGrid"></div>
+  </section>
+
+  <!-- CART PAGE -->
+  <section id="cartpage" class="page">
+    <div class="cart-page-wrap">
+      <div id="cartPageItems"></div>
+      <div id="cartPageSummary"></div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="checkout" class="page">
+    <div class="checkout-wrap">
+      <div class="checkout-left">
+        <h2>Checkout</h2>
+
+        <div class="co-step">
+          <h4>1. Your Details</h4>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"/></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="john@email.com"/></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="+1 234 567 8900"/></div>
+        </div>
+
+        <div class="co-step">
+          <h4>2. Shipping Address</h4>
+          <div class="form-group"><label>Address</label><input type="text" placeholder="123 Main Street"/></div>
+          <div class="form-row">
+            <div class="form-group"><label>City</label><input type="text" placeholder="New York"/></div>
+            <div class="form-group"><label>ZIP</label><input type="text" placeholder="10001"/></div>
+          </div>
+          <div class="form-group"><label>Country</label>
+            <select><option>United States</option><option>United Kingdom</option><option>India</option><option>Canada</option><option>Australia</option></select>
+          </div>
+        </div>
+
+        <div class="co-step">
+          <h4>3. Payment Method</h4>
+          <div class="pay-options">
+            <label class="pay-opt"><input type="radio" name="pay" value="card" checked onchange="toggleCardFields()"> 💳 Credit / Debit Card</label>
+            <label class="pay-opt"><input type="radio" name="pay" value="cod" onchange="toggleCardFields()"> 💵 Pay on Delivery <span class="badge-green">Available</span></label>
+            <label class="pay-opt"><input type="radio" name="pay" value="paypal" onchange="toggleCardFields()"> 🅿️ PayPal</label>
+          </div>
+          <div id="cardFields">
+            <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456"/></div>
+            <div class="form-row">
+              <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"/></div>
+              <div class="form-group"><label>CVV</label><input type="text" placeholder="123"/></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="co-step">
+          <h4>4. Delivery Option</h4>
+          <div class="delivery-opts">
+            <label class="del-opt"><input type="radio" name="del" value="standard" checked/><div><b>Standard (5–7 days)</b></div><span class="free-tag">FREE</span></label>
+            <label class="del-opt"><input type="radio" name="del" value="express"/><div><b>Express (2–3 days)</b></div><span>$9.99</span></label>
+            <label class="del-opt"><input type="radio" name="del" value="overnight"/><div><b>Overnight</b></div><span>$24.99</span></label>
+          </div>
+        </div>
+
+        <button class="btn-dark btn-big" onclick="placeOrder()">Place Order →</button>
+      </div>
+
+      <div class="checkout-right">
+        <div class="order-box">
+          <h3>Order Summary</h3>
+          <div id="coItems"></div>
+          <div class="order-line"><span>Subtotal</span><span id="coSub">$0</span></div>
+          <div class="order-line"><span>Shipping</span><span class="free-tag">FREE</span></div>
+          <div class="order-line"><span>Tax (8%)</span><span id="coTax">$0</span></div>
+          <div class="order-line order-total"><span>Total</span><span id="coTotal">$0</span></div>
+          <div class="co-policies">
+            <div>↩️ <b>10-Day Returns</b> — no questions asked</div>
+            <div>💳 <b>Pay on Delivery</b> — cash or card at door</div>
+            <div>🔒 <b>Secure Checkout</b> — SSL encrypted</div>
+          </div>
+          <div class="promo-row">
+            <input type="text" id="promoCode" placeholder="Promo code"/>
+            <button onclick="applyPromo()">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER SUCCESS -->
+  <section id="success" class="page">
+    <div class="success-box">
+      <div class="success-icon">✅</div>
+      <h2>Order Placed!</h2>
+      <p>Thank you for shopping with LUXE. Your order is confirmed.</p>
+      <div class="success-info" id="successInfo"></div>
+      <div class="success-policies">
+        <div>↩️ Easy 10-day returns if not satisfied</div>
+        <div>🚚 Tracking info will be sent to your email</div>
+        <div>💳 Pay on delivery when order arrives</div>
+      </div>
+      <div class="success-btns">
+        <button class="btn-dark" onclick="showPage('shop')">Continue Shopping</button>
+        <button class="btn-outline-dark" onclick="showPage('account')">View Orders</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="page auth-page">
+    <div class="auth-card">
+      <div class="auth-left">
+        <div class="auth-logo">LUXE</div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your orders, wishlist and member offers.</p>
+        <ul class="auth-perks">
+          <li>✓ Track your orders</li>
+          <li>✓ Save your wishlist</li>
+          <li>✓ Exclusive member deals</li>
+          <li>✓ Faster checkout</li>
+        </ul>
+      </div>
+      <div class="auth-right">
+        <h3>Sign In</h3>
+        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@email.com"/></div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pass-row">
+            <input type="password" id="loginPass" placeholder="Enter password"/>
+            <button class="eye-btn" onclick="toggleEye('loginPass', this)">👁</button>
+          </div>
+        </div>
+        <button class="btn-dark btn-full" onclick="doLogin()">Sign In</button>
+        <p class="auth-switch">No account? <a href="#" onclick="showPage('signup')">Sign Up</a></p>
+        <p class="auth-switch"><a href="#" onclick="showToast('Reset link sent to your email!')">Forgot password?</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="signup" class="page auth-page">
+    <div class="auth-card">
+      <div class="auth-left">
+        <div class="auth-logo">LUXE</div>
+        <h2>Join LUXE</h2>
+        <p>Create your free account and start shopping premium fashion today.</p>
+        <ul class="auth-perks">
+          <li>✓ Free shipping on first order</li>
+          <li>✓ 10-day easy returns</li>
+          <li>✓ Pay on delivery option</li>
+          <li>✓ Loyalty rewards</li>
+        </ul>
+      </div>
+      <div class="auth-right">
+        <h3>Create Account</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="regFname" placeholder="John"/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="regLname" placeholder="Doe"/></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="you@email.com"/></div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pass-row">
+            <input type="password" id="regPass" placeholder="Min. 6 characters" oninput="checkStrength(this.value)"/>
+            <button class="eye-btn" onclick="toggleEye('regPass', this)">👁</button>
+          </div>
+          <div class="strength-wrap"><div class="strength-bar" id="strengthBar"></div></div>
+          <small id="strengthText" style="color:var(--muted);font-size:.75rem"></small>
+        </div>
+        <label class="fcheck" style="margin:.8rem 0 1.2rem"><input type="checkbox" id="agreeTerms"/> I agree to <a href="#">Terms</a> & <a href="#">Privacy Policy</a></label>
+        <button class="btn-dark btn-full" onclick="doSignup()">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Sign In</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section id="account" class="page">
+    <div class="account-wrap">
+      <div class="account-side">
+        <div class="acc-avatar">👤</div>
+        <div class="acc-name" id="accName">Guest</div>
+        <nav class="acc-nav">
+          <a href="#" class="acc-link active" onclick="showTab('orders', this)">📦 My Orders</a>
+          <a href="#" class="acc-link" onclick="showTab('profile', this)">👤 Profile</a>
+          <a href="#" class="acc-link" onclick="showPage('wishlist')">🤍 Wishlist</a>
+          <a href="#" class="acc-link logout" onclick="doLogout()">🚪 Sign Out</a>
+        </nav>
+      </div>
+      <div class="account-main">
+        <div id="tab-orders" class="acc-tab active">
+          <h3>My Orders</h3>
+          <div id="ordersContent"></div>
+        </div>
+        <div id="tab-profile" class="acc-tab">
+          <h3>My Profile</h3>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" id="pFname"/></div>
+            <div class="form-group"><label>Last Name</label><input type="text" id="pLname"/></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" id="pEmail"/></div>
+          <button class="btn-dark" onclick="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page">
+    <div class="about-hero"><h1>About <em>LUXE</em></h1><p>Crafting experiences, not just products.</p></div>
+    <div class="about-body">
+      <div class="about-text">
+        <h2>Our Story</h2>
+        <p>Founded in 2018, LUXE was born from a simple belief: premium quality and thoughtful design should be accessible to everyone.</p>
+        <p>We partner with artisans across Europe and Asia to bring genuine, lasting pieces — from Swiss-movement watches to hand-stitched leather bags from Florence.</p>
+        <div class="about-stats">
+          <div class="stat"><span>50K+</span><small>Happy Customers</small></div>
+          <div class="stat"><span>200+</span><small>Products</small></div>
+          <div class="stat"><span>98%</span><small>Satisfaction</small></div>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80" alt="About" class="about-img"/>
+    </div>
+    <div class="policy-grid" style="padding:0 2rem 3rem">
+      <div class="policy-card"><div class="pol-icon">↩️</div><h4>10-Day Returns</h4><p>Return any item within 10 days for a full refund. No questions asked.</p></div>
+      <div class="policy-card"><div class="pol-icon">💳</div><h4>Pay on Delivery</h4><p>Pay cash or card when your order arrives. No online payment needed.</p></div>
+      <div class="policy-card"><div class="pol-icon">🚚</div><h4>Free Shipping</h4><p>Free standard delivery on all orders over $99.</p></div>
+      <div class="policy-card"><div class="pol-icon">🏆</div><h4>Authenticity</h4><p>100% genuine products. Certified brands only.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page">
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <h2>Get in Touch</h2>
+        <p>We'd love to hear from you. Reach out any time.</p>
+        <div class="contact-info">
+          <div class="c-item"><span>📧</span><div><b>Email</b><small>support@luxestore.com</small></div></div>
+          <div class="c-item"><span>📞</span><div><b>Phone</b><small>+1 (800) 123-4567</small></div></div>
+          <div class="c-item"><span>⏰</span><div><b>Hours</b><small>Mon–Sat, 9am–6pm</small></div></div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="form-row">
+          <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"/></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com"/></div>
+        </div>
+        <div class="form-group"><label>Subject</label>
+          <select><option>General Inquiry</option><option>Order Issue</option><option>Return Request</option><option>Feedback</option></select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea rows="5" placeholder="How can we help?"></textarea></div>
+        <button class="btn-dark" onclick="showToast('Message sent! We will respond within 24 hours.')">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Shopping Cart</h3>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot" style="display:none">
+    <div class="cart-sub"><span>Subtotal</span><strong id="cartTotal">$0</strong></div>
+    <small>Shipping & tax calculated at checkout</small>
+    <button class="btn-dark btn-full" onclick="goToCheckout()">Checkout →</button>
+    <button class="btn-ghost btn-full" onclick="showPage('cartpage');closeCart()">View Full Cart</button>
+    <div class="drawer-policies">
+      <span>↩️ 10-day returns</span>
+      <span>💳 Pay on delivery</span>
+      <span>🚚 Free ship $99+</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="productModal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div id="modalBody"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="foot-brand">LUXE</div>
+      <p>Premium fashion for those who value quality and timeless style.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('shop')">Shop</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <div>
+      <h4>Customer Care</h4>
+      <a href="#">Track My Order</a>
+      <a href="#" onclick="showPage('about')">Return Policy</a>
+      <a href="#" onclick="showPage('about')">Shipping Info</a>
+      <a href="#" onclick="showPage('contact')">FAQs</a>
+    </div>
+    <div>
+      <h4>We Accept</h4>
+      <div class="pay-chips"><span>VISA</span><span>MC</span><span>PayPal</span><span>COD</span></div>
+      <p style="margin-top:.8rem;font-size:.75rem;color:#aaa">🔒 SSL Secured &nbsp;✅ Verified Store</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 LUXE Store. All rights reserved.</p></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
